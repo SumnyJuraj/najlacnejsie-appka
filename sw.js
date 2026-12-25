@@ -1,5 +1,5 @@
 // Appka je ulozena v telefone a otvori sa hned, aj ked notebook spi. Ceny skusa zobrat cerstve, inak ukaze posledne ulozene.
-const SKLAD = 'najlacnejsie-774de46135', CENY = 'najlacnejsie-ceny';      // verziu doplna server podla obsahu suborov
+const SKLAD = 'najlacnejsie-2a2d4c0cb4', CENY = 'najlacnejsie-ceny';      // verziu doplna server podla obsahu suborov
 const SUBORY = ['./', 'styl.css', 'app.js', 'hladaj.js', 'druhy.js', 'mrak.js', 'manifest.webmanifest', 'ikona.svg', 'ikona-192.png', 'pisma/text-latin.woff2', 'pisma/text-latin-ext.woff2', 'pisma/uzke-latin.woff2', 'pisma/uzke-latin-ext.woff2'];
 const ADRESA = new URL('data/ceny.json', self.registration.scope).href;
 const zoSiete = () => fetch(ADRESA, { cache: 'no-store' }).then(async r => { if (!r.ok) throw new Error(r.status); await (await caches.open(CENY)).put(ADRESA, r.clone()); return r; });

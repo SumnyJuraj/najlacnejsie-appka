@@ -1,7 +1,7 @@
 // Telefon bez notebooku: ceny cita uloha na GitHube a uklada ich do sukromneho repozitara. Appka ich odtial berie vlastnym klucom.
 const REPO = 'SumnyJuraj/najlacnejsie', API = `https://api.github.com/repos/${REPO}/`, ULOHA = 'actions/workflows/ceny.yml/', MIESTO = 'najlacnejsie-kluc';
 export const MRAK = document.querySelector('meta[name=ceny]')?.content === 'github';
-export const NOVY_KLUC = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Najlacnejsie mobil', description: 'Citanie cien a spustenie noveho nacitania', target_name: REPO.split('/')[0], expires_in: 366, contents: 'read', actions: 'write' });
+export const NOVY_KLUC = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'Najlacnejsie mobil', description: 'Citanie cien a spustenie noveho nacitania', target_name: REPO.split('/')[0], expires_in: 365, contents: 'read', actions: 'write' });
 export const kluc = () => { try { return localStorage.getItem(MIESTO) || ''; } catch { return ''; } };
 export const nastavKluc = k => { if (k) localStorage.setItem(MIESTO, k); else localStorage.removeItem(MIESTO); };
 

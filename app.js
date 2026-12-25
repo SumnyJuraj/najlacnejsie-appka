@@ -148,7 +148,7 @@ function stav() {
   <section class="sekcia"><h2>Mám vernostnú kartu</h2><ul class="zoznam">${Object.entries(KARTY).map(([s, k]) => `<li><label class="prepinac">${k}<input type="checkbox" role="switch" data-karta="${s}" ${n.karty.includes(s) ? 'checked' : ''}></label></li>`).join('')}</ul><p class="poznamka" style="margin-top:.5rem">Pri zapnutej karte počítam s cenou, ktorú dostaneš s ňou.</p></section>
   <section class="sekcia"><h2>Kde nakupujem</h2><ul class="zoznam">${Object.entries(OBCHODY).map(([s, k]) => `<li><label class="prepinac">${k}<input type="checkbox" role="switch" data-obchod="${s}" ${n.vypnute.includes(s) ? '' : 'checked'}></label></li>`).join('')}</ul></section>${NOTEBOOK ? `
   <section class="sekcia mobil"><h2>Appka v telefóne</h2><img src="mobil.svg" width="168" height="168" alt="QR kód s adresou ${MOBIL}"><p class="pomocne">Naskenuj kód fotoaparátom telefónu. V Safari ťukni na Zdieľať a Pridať na plochu a z plochy ju otvor. Pri prvom otvorení ťa prevedie vložením kľúča. Funguje aj s vypnutým notebookom.</p></section>` : ''}${MRAK ? `
-  <section class="sekcia"><h2>Prístup k cenám</h2><p class="pomocne">Kľúč z GitHubu je uložený v tomto telefóne. Keď po roku vyprší, appka ti to napíše.</p><button class="viac" data-obrazovka="kluc">Vložiť nový kľúč</button></section>` : ''}`;
+  <section class="sekcia"><h2>Prístup k cenám</h2><p class="pomocne">Kľúč z GitHubu je uložený v tomto telefóne. Keď vyprší, appka ti to napíše.</p><button class="viac" data-obrazovka="kluc">Vložiť nový kľúč</button></section>` : ''}`;
 }
 
 // ---- prepinanie obrazoviek cez adresu, aby fungovalo tlacidlo Spat ----
