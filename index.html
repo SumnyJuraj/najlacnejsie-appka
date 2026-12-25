@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Najlacnejšie</title>
+<meta name="description" content="Kde sú potraviny dnes najlacnejšie">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dfe8ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101d2c" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Najlacnejšie">
+<meta name="format-detection" content="telephone=no">
+<meta name="ceny" content="github">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="ikona-180.png">
+<link rel="preload" href="pisma/uzke-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<div id="appka">
+  <header class="hlava">
+    <form class="hladanie" role="search">
+      <button type="button" class="spat" id="spat" aria-label="Späť" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <label class="pole"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        <input id="q" type="search" placeholder="Čo potrebuješ kúpiť?" aria-label="Čo potrebuješ kúpiť?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+      <button type="button" class="stavBtn" id="stavBtn" aria-label="Obchody a nastavenia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><i id="bodka" hidden></i></button>
+    </form>
+  </header>
+  <main id="obsah" tabindex="-1" aria-live="polite"></main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

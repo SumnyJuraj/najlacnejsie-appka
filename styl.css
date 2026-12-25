@@ -1,0 +1,175 @@
+@font-face { font-family: Text; src: url(pisma/text-latin-ext.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: Text; src: url(pisma/text-latin.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+@font-face { font-family: Uzke; src: url(pisma/uzke-latin-ext.woff2) format("woff2"); font-weight: 600 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: Uzke; src: url(pisma/uzke-latin.woff2) format("woff2"); font-weight: 600 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212; }
+
+:root {
+  color-scheme: light dark;
+  --chlad: #dfe8ec;      /* pozadie: chladiaci box */
+  --papier: #ffffff;
+  --atrament: #14263d;
+  --tlmene: #52667a;
+  --lista: #b4c4cd;      /* kovova lista regalu */
+  --lista-tien: #93a7b3;
+  --cenovka: #ffd60a;    /* len pre najlacnejsie dnes */
+  --na-cenovke: #14263d;
+  --neskor: #cfe0ff;     /* len pre buduce akcie */
+  --na-neskor: #17357a;
+  --navyse: #e08a6d;     /* o kolko viac zaplatis */
+  --chyba: #a92314;      /* len ked nieco nefunguje */
+  --chyba-bg: #ffe3dc;
+  --ciara: #cfdae0;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --chlad: #101d2c; --papier: #1a2a3d; --atrament: #e9f0f5; --tlmene: #9db0c0; --lista: #3a4d60; --lista-tien: #26374a; --neskor: #1d3566; --na-neskor: #cfe0ff; --navyse: #c56e52; --chyba: #ffb4a4; --chyba-bg: #4a1f18; --ciara: #2c3e52; }
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--chlad); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+body { font: 400 1rem/1.4 Text, system-ui, sans-serif; color: var(--atrament); background: var(--chlad); -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--na-neskor); outline-offset: 2px; border-radius: 4px; }
+#appka { max-width: 27rem; margin: 0 auto; min-height: 100dvh; padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
+#obsah { outline: none; }
+svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.hlava { position: sticky; top: 0; z-index: 5; background: var(--chlad); padding: calc(.75rem + env(safe-area-inset-top)) 1rem .625rem; }
+.hladanie { display: flex; align-items: center; gap: .5rem; }
+.pole { flex: 1; min-width: 0; display: flex; align-items: center; gap: .625rem; height: 3.125rem; padding: 0 .875rem; background: var(--papier); border: 2px solid var(--atrament); border-radius: 6px; }
+.pole:focus-within { outline: 3px solid var(--na-neskor); outline-offset: 1px; }
+.pole input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font-size: 1.125rem; font-weight: 500; }
+.pole input::placeholder { color: var(--tlmene); opacity: 1; font-weight: 400; }
+.pole input::-webkit-search-cancel-button { -webkit-appearance: none; width: 1.25rem; height: 1.25rem; background: var(--tlmene); clip-path: polygon(15% 5%, 50% 40%, 85% 5%, 95% 15%, 60% 50%, 95% 85%, 85% 95%, 50% 60%, 15% 95%, 5% 85%, 40% 50%, 5% 15%); cursor: pointer; }
+.stavBtn, .spat { position: relative; width: 2.75rem; height: 3.125rem; display: grid; place-items: center; flex: none; }
+.spat { margin-left: -.625rem; width: 2.25rem; }
+.stavBtn { margin-right: -.625rem; }
+.stavBtn i { position: absolute; top: .5rem; right: .375rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--chyba); border: 2px solid var(--chlad); }
+
+h1, h2 { font-family: Uzke, Text, sans-serif; font-weight: 800; letter-spacing: 0; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.5rem; }
+.sekcia { padding: 0 1rem; margin-top: 1.75rem; }
+.sekcia > h2 { margin-bottom: .625rem; }
+.riadokNadpis { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1rem; margin-top: .75rem; }
+.pomocne { color: var(--tlmene); font-size: .9375rem; }
+
+/* cena tak, ako ju pisu na cenovkach: cele eura velke, centy hore, jednotka pod nimi */
+.cena { display: inline-grid; text-align: left; grid-template-columns: auto auto; column-gap: .06em; font-family: Uzke, sans-serif; font-weight: 900; line-height: .78; font-variant-numeric: lining-nums tabular-nums; }
+.cena b { grid-row: span 2; font-weight: 900; }
+.cena sup { font-size: .5em; line-height: .86; vertical-align: 0; align-self: start; }
+.cena small { font-size: .27em; line-height: 1; font-weight: 700; align-self: end; }
+
+/* regal s cenovkou */
+.regal { position: relative; padding: 1rem 1rem 0; }
+.regal::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.125rem; background: var(--lista); border-bottom: 4px solid var(--lista-tien); }
+.cenovka { position: relative; display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; align-items: end; width: 100%; padding: .875rem 1rem 1.0625rem; margin-bottom: .5rem; background: var(--cenovka); color: var(--na-cenovke); border-radius: 4px 4px 2px 2px; }
+.cenovka .druh { font: 800 1.75rem/1 Uzke, sans-serif; align-self: start; text-wrap: balance; }
+.cenovka .kde { font-weight: 700; font-size: 1.125rem; line-height: 1.2; }
+.cenovka .co { font-size: .9375rem; line-height: 1.3; overflow-wrap: anywhere; }
+.cenovka .cena { font-size: 5rem; grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.cenovka .spodok { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; font-size: .9375rem; font-weight: 600; margin-top: .375rem; }
+.cenovka .prazdna { grid-column: 1 / -1; font-weight: 600; }
+.kolko { grid-column: 1 / -1; font-size: .875rem; font-weight: 600; }
+.polozka .kolko { color: var(--tlmene); font-weight: 400; font-size: .875rem; }
+.nacitat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .375rem .75rem; margin: .5rem 1rem 1rem; }
+.nacitat p { flex: 1 1 8rem; color: var(--tlmene); font-size: .9375rem; }
+.nacitat .zle { color: var(--chyba); }
+.nacitat button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .875rem; border: 1.5px solid var(--atrament); border-radius: 6px; font-weight: 700; white-space: nowrap; }
+.nacitat button:disabled { opacity: .7; cursor: progress; }
+.nacitat svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.nacitat .toci { animation: toci 1s linear infinite; }
+@keyframes toci { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .nacitat .toci { animation: none; } }
+.pripoj { margin-top: 1rem; }
+.pripoj h1 { margin-bottom: .75rem; }
+.pripoj p + p, .pripoj ol, .pripoj form + p { margin-top: .75rem; }
+.pripoj ol { padding-left: 1.375rem; }
+.pripoj li + li { margin-top: .5rem; }
+.pripoj a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.pripoj .oznam { margin: 0 0 .75rem; }
+.pripoj form { margin-top: 1.25rem; }
+.pripoj input::placeholder { color: var(--tlmene); opacity: 1; }
+.pripoj label { display: block; font-weight: 700; margin-bottom: .375rem; }
+.pripoj input { width: 100%; height: 3.125rem; padding: 0 .875rem; font-size: 1.0625rem; background: var(--papier); border: 2px solid var(--atrament); border-radius: 6px; }
+.nacitat .odkaz { all: unset; display: inline-block; padding: .25rem 0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mobil img { display: block; border-radius: 6px; margin-bottom: .625rem; }
+.sledujem h2 { padding: 0 1rem; margin-top: .5rem; }
+.sledujem .regal { padding-top: .75rem; }
+.sledujem .cenovka .cena { font-size: 4.25rem; }
+.sledujem .pomocne { padding: .875rem 1rem 0; }
+.nic { background: var(--papier); color: var(--atrament); }
+
+/* listok s buducou akciou */
+.listok { display: grid; grid-template-columns: auto 1fr auto; gap: .875rem; align-items: center; width: 100%; padding: .625rem .875rem; background: var(--neskor); color: var(--na-neskor); border-radius: 4px; line-height: 1.25; }
+.listok .den { font: 800 1.375rem/1 Uzke, sans-serif; white-space: nowrap; }
+.listok .den small { display: block; font: 500 .8125rem/1.2 Text, sans-serif; }
+.listok .text b { display: block; font-weight: 700; }
+.listok .text { font-size: .9375rem; min-width: 0; overflow-wrap: anywhere; }
+.listok .cena { font-size: 2.375rem; }
+.podCenovkou { padding: .625rem 1rem 0; }
+
+/* zoznam druhov */
+.zoznam { list-style: none; padding: 0; background: var(--papier); border-radius: 6px; overflow: hidden; }
+.zoznam > li + li { border-top: 1px solid var(--ciara); }
+.polozka { display: grid; grid-template-columns: 1fr auto; gap: .125rem 1rem; align-items: center; width: 100%; padding: .75rem .875rem; min-height: 3.5rem; }
+.polozka .meno { font-weight: 700; font-size: 1.0625rem; line-height: 1.2; overflow-wrap: anywhere; }
+.polozka .popis { grid-column: 1; color: var(--tlmene); font-size: .9375rem; line-height: 1.3; overflow-wrap: anywhere; }
+.polozka .popis strong { color: var(--atrament); font-weight: 600; }
+.polozka .vpravo { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
+.polozka .cena { font-size: 2.25rem; }
+.polozka .jedn { display: block; color: var(--tlmene); font-size: .8125rem; margin-top: .1875rem; white-space: nowrap; }
+.polozka .bude { grid-column: 1 / -1; justify-self: start; margin-top: .3125rem; padding: .125rem .5rem; background: var(--neskor); color: var(--na-neskor); border-radius: 3px; font-size: .875rem; font-weight: 600; }
+
+.sHv { display: grid; grid-template-columns: 2.75rem 1fr; align-items: stretch; }
+.sHv .hviezda { margin: 0; height: auto; min-height: 2.75rem; width: 2.75rem; }
+.sHv .hviezda svg { width: 1.5rem; height: 1.5rem; }
+.sHv .polozka { padding-left: 0; }
+
+/* porovnanie: tmava cast = najlacnejsia cena, farebna = co zaplatis navyse */
+.obchod { padding: .8125rem .875rem .875rem; }
+.obchod .hore { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: center; width: 100%; }
+.obchod .nazov { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.125rem; }
+.obchod .vyrobok { color: var(--tlmene); font-size: .9375rem; line-height: 1.3; overflow-wrap: anywhere; }
+.obchod .vpravo { text-align: right; grid-row: 1 / span 2; grid-column: 2; }
+.obchod .cena { font-size: 2.375rem; }
+.znak { width: 1.375rem; height: 1.375rem; border-radius: 3px; display: grid; place-items: center; color: #fff; font: 800 1rem/1 Uzke, sans-serif; flex: none; }
+.miera { display: flex; height: .5rem; margin: .5625rem 0 .3125rem; }
+.miera i { background: var(--atrament); }
+.miera i + i { background: var(--navyse); margin-left: 2px; }
+.obchod .dole { display: flex; justify-content: space-between; gap: 1rem; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.obchod .dole b { font-weight: 700; }
+.obchod .dole span:last-child { text-align: right; }
+.poznamka { font-size: .875rem; color: var(--tlmene); margin-top: .25rem; line-height: 1.35; }
+.viac { font-weight: 600; font-size: .9375rem; padding: .5rem 0 0; min-height: 2rem; text-decoration: underline; text-underline-offset: 3px; }
+.dalsie { list-style: none; padding: .25rem 0 0; }
+.dalsie li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: .4375rem 0; border-top: 1px solid var(--ciara); font-size: .9375rem; line-height: 1.3; }
+.dalsie span:last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dalsie small { display: block; color: var(--tlmene); font-size: .8125rem; }
+.stlpec { display: grid; gap: .5rem; }
+
+/* oznamy */
+.oznam { margin: .625rem 1rem 0; padding: .75rem .875rem; border-radius: 4px; background: var(--chyba-bg); color: var(--chyba); font-size: .9375rem; line-height: 1.35; }
+.oznam b { display: block; }
+.oznam button, .info button { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 1.75rem; }
+.info { margin: .625rem 1rem 0; color: var(--tlmene); font-size: .875rem; }
+
+.hviezda { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; flex: none; margin-right: -.625rem; }
+.hviezda[aria-pressed="true"] svg { fill: var(--cenovka); }
+.hviezda svg { width: 1.75rem; height: 1.75rem; stroke-width: 1.8; }
+.skupiny { display: flex; flex-wrap: wrap; gap: .5rem; }
+.skupiny button { padding: .5625rem .8125rem; min-height: 2.75rem; border: 1.5px solid var(--lista-tien); border-radius: 4px; font-weight: 600; }
+
+/* nastavenia */
+.prepinac { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem .875rem; min-height: 3.25rem; cursor: pointer; }
+.prepinac input { appearance: none; width: 2.875rem; height: 1.625rem; border-radius: 1rem; background: var(--tlmene); position: relative; flex: none; cursor: pointer; margin: 0; transition: background .15s; }
+.prepinac input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #fff; transition: translate .15s; }
+.prepinac input:checked { background: #1f7a4d; }
+.prepinac input:checked::after { translate: 1.25rem 0; }
+.zdroj { padding: .75rem .875rem; }
+.zdroj div { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; }
+.zdroj .zle { color: var(--chyba); }
+.zdroj p { font-size: .9375rem; color: var(--tlmene); line-height: 1.35; }
+.hlavne { width: 100%; min-height: 3.125rem; background: var(--atrament); color: var(--chlad); border-radius: 6px; text-align: center; font-weight: 700; font-size: 1.0625rem; margin-top: .75rem; }
+.hlavne:disabled { opacity: .6; cursor: progress; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
